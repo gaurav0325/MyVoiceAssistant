@@ -1,0 +1,688 @@
+{
+  "info": {
+    "name": "AI Assistant Bridge API",
+    "description": "Complete API collection for Cloud AI Assistant Bridge",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "your-api-key-here",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Root Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Detailed Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Word Documents",
+      "item": [
+        {
+          "name": "Create Word Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"MeetingNotes\",\n  \"title\": \"Meeting Notes\",\n  \"content\": \"These are my meeting notes from today.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/word/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "word", "create"]
+            }
+          }
+        },
+        {
+          "name": "Read Word Document",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/word/read/MeetingNotes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "word", "read", "MeetingNotes"]
+            }
+          }
+        },
+        {
+          "name": "Add Paragraph",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"MeetingNotes\",\n  \"text\": \"This is a new paragraph added to the document.\",\n  \"style\": \"Normal\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/word/add-paragraph",
+              "host": ["{{base_url}}"],
+              "path": ["api", "word", "add-paragraph"]
+            }
+          }
+        },
+        {
+          "name": "Add Heading",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"MeetingNotes\",\n  \"text\": \"Action Items\",\n  \"level\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/word/add-heading",
+              "host": ["{{base_url}}"],
+              "path": ["api", "word", "add-heading"]
+            }
+          }
+        },
+        {
+          "name": "Update Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"MeetingNotes\",\n  \"search_text\": \"today\",\n  \"replace_text\": \"yesterday\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/word/update-content",
+              "host": ["{{base_url}}"],
+              "path": ["api", "word", "update-content"]
+            }
+          }
+        },
+        {
+          "name": "Add Table",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"MeetingNotes\",\n  \"rows\": 3,\n  \"cols\": 2,\n  \"data\": [[\"Task\", \"Owner\"], [\"Review docs\", \"John\"], [\"Update code\", \"Jane\"]]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/word/add-table",
+              "host": ["{{base_url}}"],
+              "path": ["api", "word", "add-table"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDF Documents",
+      "item": [
+        {
+          "name": "Create PDF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"Report\",\n  \"title\": \"Monthly Report\",\n  \"content\": \"This is the content of the monthly report.\\n\\nSection 1: Overview\\nSection 2: Details\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pdf/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pdf", "create"]
+            }
+          }
+        },
+        {
+          "name": "Read PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pdf/read/Report",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pdf", "read", "Report"]
+            }
+          }
+        },
+        {
+          "name": "Extract Text",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pdf/extract-text/Report",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pdf", "extract-text", "Report"]
+            }
+          }
+        },
+        {
+          "name": "Extract Page",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"Report\",\n  \"page_number\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pdf/extract-page",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pdf", "extract-page"]
+            }
+          }
+        },
+        {
+          "name": "Merge PDFs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_names\": [\"Report1\", \"Report2\"],\n  \"output_name\": \"MergedReport\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pdf/merge",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pdf", "merge"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PowerPoint Presentations",
+      "item": [
+        {
+          "name": "Create Presentation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"PaymentArchitecture\",\n  \"title\": \"Payment Architecture Overview\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pptx/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pptx", "create"]
+            }
+          }
+        },
+        {
+          "name": "Read Presentation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pptx/read/PaymentArchitecture",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pptx", "read", "PaymentArchitecture"]
+            }
+          }
+        },
+        {
+          "name": "Add Slide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"PaymentArchitecture\",\n  \"title\": \"System Components\",\n  \"content\": [\"API Gateway\", \"Payment Processor\", \"Database Layer\", \"Notification Service\"],\n  \"layout_index\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pptx/add-slide",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pptx", "add-slide"]
+            }
+          }
+        },
+        {
+          "name": "Update Slide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"PaymentArchitecture\",\n  \"slide_number\": 3,\n  \"title\": \"Updated Title\",\n  \"content\": [\"Updated bullet 1\", \"Updated bullet 2\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pptx/update-slide",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pptx", "update-slide"]
+            }
+          }
+        },
+        {
+          "name": "Delete Slide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"PaymentArchitecture\",\n  \"slide_number\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pptx/delete-slide",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pptx", "delete-slide"]
+            }
+          }
+        },
+        {
+          "name": "Add Notes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"PaymentArchitecture\",\n  \"slide_number\": 1,\n  \"notes\": \"Remember to discuss security considerations during presentation.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pptx/add-notes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pptx", "add-notes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "YouTube",
+      "item": [
+        {
+          "name": "Get Video Info",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/youtube/video-info",
+              "host": ["{{base_url}}"],
+              "path": ["api", "youtube", "video-info"]
+            }
+          }
+        },
+        {
+          "name": "Get Playlist Info",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.youtube.com/playlist?list=PLxxxxxxxxxx\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/youtube/playlist-info",
+              "host": ["{{base_url}}"],
+              "path": ["api", "youtube", "playlist-info"]
+            }
+          }
+        },
+        {
+          "name": "Search Videos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"python tutorial\",\n  \"max_results\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/youtube/search",
+              "host": ["{{base_url}}"],
+              "path": ["api", "youtube", "search"]
+            }
+          }
+        },
+        {
+          "name": "Get Captions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n  \"language\": \"en\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/youtube/captions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "youtube", "captions"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "File Management",
+      "item": [
+        {
+          "name": "List Files",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/files/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "files", "list"]
+            }
+          }
+        },
+        {
+          "name": "Download File",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/files/download/MeetingNotes.docx",
+              "host": ["{{base_url}}"],
+              "path": ["api", "files", "download", "MeetingNotes.docx"]
+            }
+          }
+        },
+        {
+          "name": "Delete File",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/files/delete/MeetingNotes.docx",
+              "host": ["{{base_url}}"],
+              "path": ["api", "files", "delete", "MeetingNotes.docx"]
+            }
+          }
+        },
+        {
+          "name": "Upload File",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/files/upload",
+              "host": ["{{base_url}}"],
+              "path": ["api", "files", "upload"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
